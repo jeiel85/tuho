@@ -123,7 +123,8 @@ fun Yard(best: Best, sound: Sounds, soundOn: Boolean, setSound: () -> Unit, save
 
     // (The round is not something Compose watches: whatever changes what is shown as words counts `beat` up, and it is read here, after it.)
     val r = beat.let { round }
-    val over = r.over; val left = ARROWS - r.thrown
+    // (What is said of the round is taken out here, as numbers: a description that only held the round itself would be taken for unchanged, and what is read out would stay as it was.)
+    val over = r.over; val left = ARROWS - r.thrown; val score = r.score
     val still = sheet != "" || frozen || (over && shown)
 
     fun arrow() = tell?.invoke("arrow ${round.thrown} ${(round.pot * 1000).toInt()} ${(round.wind * 1000).toInt()}")
@@ -191,7 +192,7 @@ fun Yard(best: Best, sound: Sounds, soundOn: Boolean, setSound: () -> Unit, save
             val narrow = maxWidth < 380.dp
             Row(Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text("화살 $left", Modifier.clip(RoundedCornerShape(12.dp)).background(Color(0x22000000)).padding(horizontal = 10.dp, vertical = 6.dp).semantics { contentDescription = "남은 화살 ${left}개" }, fontSize = 15.sp, fontWeight = FontWeight.Bold, color = INK, maxLines = 1, softWrap = false)
-                Text("${r.score}점", Modifier.padding(start = 10.dp).semantics { contentDescription = "점수 ${r.score}" }, fontSize = 22.sp, fontWeight = FontWeight.Bold, color = INK, maxLines = 1, softWrap = false)
+                Text("${score}점", Modifier.padding(start = 10.dp).semantics { contentDescription = "점수 $score" }, fontSize = 22.sp, fontWeight = FontWeight.Bold, color = INK, maxLines = 1, softWrap = false)
                 Text(if (!narrow && best.rounds > 0) "최고 ${best.most}" else "", Modifier.padding(start = 10.dp), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = INK.copy(alpha = .7f), maxLines = 1, softWrap = false)
                 Text(breeze(r.wind), Modifier.weight(1f).padding(horizontal = 8.dp), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = if (r.wind == 0f) INK.copy(alpha = .6f) else RED, maxLines = 1, softWrap = false, textAlign = TextAlign.End)
                 Round(Icons.AutoMirrored.Outlined.HelpOutline, "놀이 방법") { sheet = "rules" }
