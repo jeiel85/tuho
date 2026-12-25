@@ -16,7 +16,9 @@ OUT.mkdir(parents=True, exist_ok=True)
 HAPPENED = ("arrow", "throw", "in", "out", "over", "again")
 HINT, RULES = "화면을 누른 채 뒤로 당겼다", "화살을 던져 항아리에"
 # As in core/Tuho.kt.
-G, HAND_X, HAND_Y, MOUTH_Y, MOUTH, RIM, BODY, FIELD, SLOW, FAST, STEP, ARROWS = 9.8, 1.15, 1.05, 1.14, .19, .05, .3, 6.5, 2.5, 8.5, 1 / 240, 10
+G, HAND_X, HAND_Y, MOUTH_Y, MOUTH, RIM, BODY, FIELD, SLOW, FAST, STEP, ARROWS = 9.8, 1.15, 1.05, 1.14, .19, .03, .3, 6.5, 2.5, 8.5, 1 / 240, 10
+NECK, EAR, FOOT = .13, .22, .2
+def wide(y): return FOOT if y < .22 else BODY if y < .62 else NECK if y < .77 else EAR if y < .97 else NECK
 IN, GROUND, RIMMED, POT, GONE = 1, 2, 3, 4, 5
 
 def fly(vx, vy, pot, wind):
@@ -28,7 +30,7 @@ def fly(vx, vy, pot, wind):
             at = px + (x - px) * (py - MOUTH_Y) / (py - y)
             if pot - MOUTH <= at <= pot + MOUTH: return IN
             if pot - MOUTH - RIM <= at <= pot + MOUTH + RIM: return RIMMED
-        if y < MOUTH_Y and pot - BODY <= x <= pot + BODY and y > 0: return POT
+        if 0 < y < MOUTH_Y and abs(x - pot) <= wide(y): return POT
         if y <= 0: return GROUND
         if x > FIELD or x < 0: return GONE
 def sure(vx, vy, pot, wind):
@@ -140,10 +142,10 @@ def start(fresh=False, seed=7):
         if time.time() - began > 40: check(False, "the yard came up")
         time.sleep(1); g = yard()
     return g
-def pull(vx, vy):
+def pull(vx, vy, high=.4):
     """Pulls for a throw of a speed across and up: from the middle of the screen back and down, as far as that speed wants, and lets go."""
     hx, hy, u, full = log.box; v = math.hypot(vx, vy); far = (v - SLOW) / (FAST - SLOW) * full
-    x0, y0 = WIDE * .62, HIGH * .4; x1, y1 = x0 - vx / v * far, y0 + vy / v * far
+    x0, y0 = WIDE * .62, HIGH * high; x1, y1 = x0 - vx / v * far, y0 + vy / v * far
     sh(f"input swipe {int(x0)} {int(y0)} {int(x1)} {int(y1)} 900")
 def arrow(since):
     """The arrow in hand as the app last told it: its number, the pot's place and the wind."""
@@ -167,7 +169,7 @@ t0 = time.time(); g = start(); log.take(); ends = []; score = 0; row = 0; unsure
 for i in range(ARROWS):
     n, pot, wind = arrow(t0); check(n == i and 2.7 <= pot <= 4.45 and abs(wind) <= 1.5, f"arrow {i}: the pot at {pot}, wind {wind}")
     vx, vy = solve(pot, wind); weak = i == 2
-    if weak: vx, vy = vx * .6, vy * .6
+    if weak: vx, vy = vx * .8, vy * .8  # (weaker than that is too short a pull to be a throw at all)
     t = time.time(); pull(vx, vy); w = log.wait("throw", 4, t); check(w is not None, f"arrow {i} is thrown"); ax, ay = int(w[1]) / 1000, int(w[2]) / 1000
     check(abs(ax - vx) < .35 and abs(ay - vy) < .35, f"about as it was pulled for: {ax, ay} for {round(vx, 2), round(vy, 2)}")
     end = None; until = time.time() + 8
@@ -186,7 +188,8 @@ check(unsure <= 3 and potted >= 3, f"{potted} of the arrows pulled for by the su
 check(lambda: (yard() or {}).get("panel") == "end", "the end panel comes up"); g = yard(); shot("4-end")
 check(named(f"{potted}개 넣음", g["xml"]) and named(f"{score}점", g["xml"]) and g["left"] == 0 and g["score"] == score and named(f"최고 {score}점", g["xml"]) and not named("새 기록", g["xml"]), "the panel says how the round went; a first round beats nothing")
 check(lambda: saved() == (score, potted, 1), "written down")
-t = time.time(); pull(*solve(3.0, 0)); time.sleep(1.5); check(not log.said("throw", t) and (yard() or {}).get("panel") == "end", "after the end nothing is thrown")
+# (Begun under the panel: a touch on the panel itself never reaches the yard.)
+t = time.time(); pull(*solve(3.0, 0), high=.8); time.sleep(1.5); check(not log.said("throw", t) and (yard() or {}).get("panel") == "end", "after the end nothing is thrown")
 t = time.time(); tap(find("다시 던지기", g["xml"])); check(log.wait("again", 5, t) is not None, "again"); g = yard()
 check(g is not None and g["panel"] is None and g["left"] == ARROWS and g["score"] == 0 and named(f"최고 {score}", g["xml"]) and not named(HINT, g["xml"], starts=True), "a new round waits, the best at the top, and the first hint is gone")
 n, pot, wind = arrow(t); check(n == 0 and pot == 3.0 and wind == 0, "its first arrow is in the hand")

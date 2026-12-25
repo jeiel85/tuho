@@ -47,8 +47,8 @@ class Lay(val size: Size, val top: Float, val bottom: Float) {
     fun y(metres: Float) = ground - metres * u
 }
 
-/** What moves: the time in seconds (for the ribbon), where the pot is drawn (it slides to its next place), and the points an arrow just made and when. */
-class Look(val time: Float, val pot: Float, val made: Int, val madeAt: Float)
+/** What moves: the time in seconds (for the ribbon), where the pot is drawn (it slides to its next place), the points an arrow just made and when, and whether the next arrow is in the hand yet (until it is, no arrow and no aim are shown: a pull let go then throws nothing). */
+class Look(val time: Float, val pot: Float, val made: Int, val madeAt: Float, val ready: Boolean = true)
 
 /**
  * The yard: wall and sky, the child, the pot with the arrows that went in, those that lie on the ground, the arrow in the hand or in the air,
@@ -102,7 +102,7 @@ fun DrawScope.yard(art: Art, round: Round, flight: Flight?, lain: List<Lain>, pu
 
     val hand = Offset(lay.x(HAND_X), lay.y(HAND_Y))
     if (flight != null) arrow(Offset(lay.x(flight.x), lay.y(flight.y)), Math.toDegrees(atan2(-flight.vy.toDouble(), flight.vx.toDouble())).toFloat())
-    else if (!round.over) {
+    else if (!round.over && look.ready) {
         val thrown = if (pull.isSpecified()) aim(pull.x, pull.y, full) else null
         if (thrown == null) arrow(hand + Offset(u * .25f, -u * .12f), -28f)
         else {

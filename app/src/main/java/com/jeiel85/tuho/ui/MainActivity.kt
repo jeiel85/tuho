@@ -179,13 +179,13 @@ fun Yard(best: Best, sound: Sounds, soundOn: Boolean, setSound: () -> Unit, save
                         while (true) {
                             val c = awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: break
                             // (A touch that is taken away, by the system or another finger's gesture, comes as lifted and already used: it is not a letting go.)
-                            if (!c.pressed) { held = !c.isConsumed; break }
+                            if (!c.pressed) { held = !c.isConsumed; if (held) by = c.position - down.position; break }
                             by = c.position - down.position; pull = by; c.consume()
                         }
                         if (held) let(by) else pull = Offset.Unspecified
                     }
                 },
-        ) { yard(art, round, flight, lain, pull, full, Look(clock, potAt, pop[0].toInt(), pop[1]), plus, top, size.height - foot) }
+        ) { yard(art, round, flight, lain, pull, full, Look(clock, potAt, pop[0].toInt(), pop[1], clock >= readyAt), plus, top, size.height - foot) }
 
         BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding()) {
             val narrow = maxWidth < 380.dp

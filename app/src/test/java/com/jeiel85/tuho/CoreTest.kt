@@ -32,6 +32,9 @@ class CoreTest {
         val beyond = fly(throwIn.first * 1.25f, throwIn.second * 1.25f, pot, 0f); assertEquals(GROUND, beyond.state); assertTrue(beyond.x > pot + BODY)
         // Thrown flat and hard at the pot's side.
         assertEquals(POT, fly(8f, 0f, 3f, 0f).state)
+        // The pot has the picture's shape: a flat throw at a pot very near is not stopped in the air beside the neck, but at the neck.
+        assertEquals(listOf(NECK, EAR, NECK, BODY, FOOT), listOf(1.05f, .9f, .7f, .4f, .1f).map { wide(it) }); assertTrue(NECK < EAR && EAR < BODY && MOUTH + RIM <= EAR + .03f)
+        val near = fly(8f, 0f, HAND_X + .5f, 0f); assertEquals(POT, near.state); assertEquals(HAND_X + .5f - NECK, near.x, .04f)
         // Thrown too hard it leaves the yard.
         assertEquals(GONE, fly(FAST, FAST, pot, 3f).state)
     }
@@ -67,7 +70,7 @@ class CoreTest {
                 // In at a high throw and at a lower one, with speed to spare either way: there is more than one way in.
                 for (angle in listOf(60f, 45f)) { val t = solve(r.pots[i], r.winds[i], angle); assertNotNull("seed $seed arrow $i at $angle", t); val speed = sqrt(t!!.first * t.first + t.second * t.second); assertTrue(speed > SLOW + .3f && speed < FAST - .3f) }
             }
-            assertTrue("seed $seed: there is wind in a round", (4 until ARROWS).any { r.winds[it] != 0f })
+            assertTrue("seed $seed: there is wind from the fifth arrow on", (4 until ARROWS).all { r.winds[it] != 0f })
         }
         assertFalse(Round(1).pots.contentEquals(Round(2).pots) && Round(1).winds.contentEquals(Round(2).winds))
     }

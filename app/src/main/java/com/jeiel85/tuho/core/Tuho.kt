@@ -3,6 +3,7 @@ package com.jeiel85.tuho.core
 import kotlin.math.cos
 import kotlin.math.max
 import kotlin.math.sin
+import kotlin.math.abs
 import kotlin.math.sqrt
 import kotlin.random.Random
 
@@ -14,8 +15,13 @@ const val HAND_Y = 1.05f
 /** How high the pot's mouth is, half its width, how much further out its rim reaches, and half the width of the pot under it. */
 const val MOUTH_Y = 1.14f
 const val MOUTH = .19f
-const val RIM = .05f
+const val RIM = .03f
 const val BODY = .3f
+/** The pot is not a box: under its mouth it is a neck with two ears, then a belly, then a foot. Half its width at each height, as the picture has it. */
+const val NECK = .13f
+const val EAR = .22f
+const val FOOT = .2f
+fun wide(y: Float) = when { y < .22f -> FOOT; y < .62f -> BODY; y < .77f -> NECK; y < .97f -> EAR; else -> NECK }
 /** The yard ends here: an arrow that goes further is gone. */
 const val FIELD = 6.5f
 /** The slowest and the fastest an arrow can be thrown, in metres a second. */
@@ -52,7 +58,7 @@ class Flight(var vx: Float, var vy: Float, val pot: Float, val wind: Float) {
             if (at >= pot - MOUTH - RIM && at <= pot + MOUTH + RIM) { state = RIMMED; x = at; y = MOUTH_Y; return state }
         }
         state = when {
-            y < MOUTH_Y && x >= pot - BODY && x <= pot + BODY && y > 0f -> POT
+            y < MOUTH_Y && y > 0f && abs(x - pot) <= wide(y) -> POT
             y <= 0f -> GROUND
             x > FIELD || x < 0f -> GONE
             else -> FLYING
@@ -111,7 +117,7 @@ class Round(seed: Int) {
         // The first three stand near with no wind; then the pot is moved for every arrow, and from the fifth on there is a wind, never the same twice running.
         for (i in 0 until ARROWS) {
             pots[i] = if (i < 3) 3f else { var d: Float; do d = 2.7f + rng.nextInt(8) * .25f while (d == pots[i - 1]); d }
-            winds[i] = if (i < 4) 0f else { var w: Float; do w = (rng.nextInt(7) - 3) * .5f while (w == winds[i - 1] && i > 4); w }
+            winds[i] = if (i < 4) 0f else { var w: Float; do w = (rng.nextInt(7) - 3) * .5f while (w == 0f || w == winds[i - 1]); w }
         }
     }
 
