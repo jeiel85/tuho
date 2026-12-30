@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>투호 · 화살 던지기 놀이</title>
+<meta name="description" content="화살을 당겼다 놓아 항아리에 넣는 전통 놀이 투호. 한 판은 화살 열 개입니다">
+<link rel="canonical" href="https://jeiel85.github.io/tuho/">
+<link rel="icon" href="icon.webp">
+<meta property="og:type" content="website">
+<meta property="og:title" content="투호 · 화살 던지기 놀이">
+<meta property="og:description" content="화살을 당겼다 놓아 항아리에 넣는 전통 놀이 투호. 한 판은 화살 열 개입니다">
+<meta property="og:url" content="https://jeiel85.github.io/tuho/">
+<meta property="og:image" content="https://jeiel85.github.io/tuho/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4aa789">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Song+Myung&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light;--key:#4aa789;--on:#0a1713;--bg:#e5f2ee;--ink:#17201f;--soft:#515b59;--card:#a4d3c3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+h1,h2{font-family:"Song Myung","Pretendard Variable","Malgun Gothic",sans-serif;font-weight:400;line-height:1.1;margin:0}
+header,section,footer{padding:clamp(36px,6vw,80px) max(6vw,20px)}
+header>div,section>div,footer>div{max-width:1120px;margin:auto}
+header{background:var(--key);color:var(--on)}
+header>div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,72px);align-items:center}
+h1{font-size:clamp(44px,8vw,92px)}
+.en{margin:10px 0 24px;font-size:18px;opacity:.85}
+.lead{font-size:clamp(17px,1.7vw,20px);max-width:34em;margin:0 0 28px}
+.art{display:block;width:min(100%,440px);height:auto;margin:auto;-webkit-mask:radial-gradient(closest-side,#000 82%,transparent);mask:radial-gradient(closest-side,#000 82%,transparent)}
+nav a{display:inline-block;padding:12px 22px;margin:0 8px 8px 0;border:2px solid var(--on);border-radius:999px;color:var(--on);text-decoration:none;font-weight:700}
+nav .go{background:var(--on);color:var(--key)}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.note{font-size:15px;margin:10px 0 0}.note a{color:inherit}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:28px}
+.shots{padding-block:clamp(28px,4vw,56px) 0}
+.shots>div{overflow-x:auto;display:flex;gap:20px;align-items:flex-start}
+.shots img{flex:1 0 auto;width:100%;min-width:860px;height:auto;border-radius:18px;display:block}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+li{background:var(--card);border-radius:18px;padding:22px 24px}
+li:last-child:nth-child(odd){grid-column:1/-1}li p{margin:0}h3{margin:0 0 6px;font-size:19px}
+footer{background:var(--key);color:var(--on)}footer a{color:inherit}
+dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:0 0 32px}dt{font-size:14px;opacity:.85}dd{margin:2px 0 0;font-weight:700}
+footer p{margin:0;display:flex;flex-wrap:wrap;gap:8px 22px}
+@media(max-width:760px){header>div{grid-template-columns:minmax(0,1fr)}.art{width:min(72%,300px);order:-1}ul{grid-template-columns:minmax(0,1fr)}dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div>
+<div><h1>투호</h1><p class="en">Tuho</p><p class="lead">화살을 던져 항아리에 넣는 투호 놀이입니다. 화면을 누른 채 뒤로 당겼다 놓으면 던집니다. 한 판은 화살 열 개입니다.</p><nav><a class="go" href="https://github.com/jeiel85/tuho">GitHub에서 소스 보기</a></nav></div>
+<img class="art" src="icon.webp" width="512" height="512" alt="투호 아이콘">
+</div></header>
+<main>
+<section class="shots"><div><img src="screens.jpg" width="2514" height="1416" alt="투호 화면" loading="lazy"></div></section>
+<section><div><h2>이렇게 놉니다</h2><ul>
+<li><p>당기는 동안 날아갈 길의 처음 0.5초만 점으로 보입니다. 나머지는 가늠해야 합니다.</p></li>
+<li><p>너무 짧은 당김(가장 센 당김의 12% 미만)과 앞으로 가지 않는 당김은 던지지 않습니다.</p></li>
+<li><p>화살 끝이 항아리 입(너비 38cm)을 위에서 아래로 지나면 들어간 것입니다. 입 가장자리(양쪽 3cm)에 닿으면 튕겨 나옵니다. 입 밖으로 내려온 화살은 그림의 모양대로 목·귀·배·굽에 닿아야 멈춥니다(몸통을 네모로 보지 않습니다).</p></li>
+<li><p>넣으면 1점, 앞의 화살에 이어 또 넣으면 2점입니다. 열 개를 다 넣으면 19점입니다.</p></li>
+<li><p>처음 세 개는 항아리가 가까이(3미터 자리) 바람 없이 서 있고, 넷째부터 던질 때마다 항아리가 옮겨지며(2.7~4.45미터), 다섯째부터 바람이 붑니다. 장대의 띠와 위쪽 글자가 바람의 쪽과 세기를 보여 줍니다.</p></li>
+<li><p>어느 화살이든 넣을 수 있는 던짐이 높게도 낮게도 있습니다(시험이 60개 판에서 확인).</p></li>
+<li><p>하던 판은 저장하지 않습니다. 최고 점수, 한 판에 가장 많이 넣은 수, 끝까지 던진 판 수를 저장합니다.</p></li>
+<li><p>실제 투호의 귀(항아리 옆의 작은 구멍)는 점수로 치지 않습니다.</p></li>
+</ul></div></section>
+</main>
+<footer><div>
+<dl><div><dt>종류</dt><dd>화살 던지기 놀이</dd></div><div><dt>기기</dt><dd>Android 8.0 이상</dd></div><div><dt>상태</dt><dd>소스 공개. 스토어에는 아직 없습니다</dd></div><div><dt>만든 방법</dt><dd>Kotlin, Jetpack Compose</dd></div></dl>
+<p><a href="https://github.com/jeiel85/tuho">소스 저장소</a><a href="https://jeiel85.github.io/ko/">EL Studio의 다른 앱</a></p>
+</div></footer>
+</body>
+</html>

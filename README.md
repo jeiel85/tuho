@@ -1,6 +1,14 @@
-# 투호 (가칭)
+<img src="docs/icon.webp" width="112" align="right" alt="투호 아이콘">
+
+# 투호 — 화살 던지기 놀이
 
 화살을 던져 항아리에 넣는 투호 놀이입니다. 화면을 누른 채 뒤로 당겼다 놓으면 던집니다. 한 판은 화살 열 개입니다.
+
+**[소개 페이지](https://jeiel85.github.io/tuho/)**
+
+| 영어 이름 | 장르 | 기기 | 기술 | 상태 |
+|---|---|---|---|---|
+| Tuho | 화살 던지기 놀이 | Android 8.0 이상 | Kotlin · Jetpack Compose | 소스 공개, Play 배포 미정 |
 
 - 이름은 가칭이고, Play 배포는 정하지 않았습니다. 저장소는 공개입니다.
 - 패키지: `com.jeiel85.tuho` (디버그는 `.debug`)
